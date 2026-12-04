@@ -1,0 +1,7 @@
+{
+  "bundle": "t001_lifetest_km_by_arm",
+  "source_file": "SAS/Program 1-1.sas",
+  "source_blob_sha": "9adf61e2711f3b40c536a1ca0a5260dffcb0ed2c",
+  "source_commit": "1ae9ddde1cde82fdb8a12dc475131ee0d863d61b",
+  "notes": "PROC LIFETEST on adam.adtteeff, which is regenerated in autoexec.sas from the datalines in SAS/adtteeff.sas; the style include and output path lines were removed."
+}

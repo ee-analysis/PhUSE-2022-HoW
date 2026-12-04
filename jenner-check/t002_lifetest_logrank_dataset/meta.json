@@ -1,0 +1,7 @@
+{
+  "bundle": "t002_lifetest_logrank_dataset",
+  "source_file": "SAS/Program 1-2.sas",
+  "source_blob_sha": "ba6ad2bcf5166cca9858c3beb128541c080c3151",
+  "source_commit": "1ae9ddde1cde82fdb8a12dc475131ee0d863d61b",
+  "notes": "PROC LIFETEST on adam.adtteeff, which is regenerated in autoexec.sas from the datalines in SAS/adtteeff.sas; the style include and output path lines were removed."
+}
