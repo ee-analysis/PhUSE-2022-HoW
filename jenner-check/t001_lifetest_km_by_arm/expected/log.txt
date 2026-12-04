@@ -1,0 +1,84 @@
+1          /* cap input rows for the captured run */
+2          options obs=100;
+NOTE: Option OBS changed to 100.
+3
+4          /* adam library: the dataset is regenerated below from SAS/adtteeff.sas */
+5          libname adam ".";
+NOTE: Library ADAM assigned path=..
+6
+7          data adam.adtteeff;
+8            infile datalines dsd truncover;
+9            input STUDYID:$12. SITEID:$3. USUBJID:$11. AGE:3. AGEGR1:$5. AGEGR1N:3. RACE:$32. RACEN:3. SEX:$1. TRTSDT:DATE9. TRTEDT:DATE9. TRTDUR:3. TRTP:$20. TRTA:$20. TRTPN:32. TRTAN:32. PARAM:$100. PARAMCD:$8. AVAL:32. STARTDT:DATE9. ADT:DATE9. CNSR:32. EVNTDESC:$25. SRCDOM:$7. ITTFL:$1.;
+10           format AGE 3. AGEGR1N 3. RACEN 3. TRTSDT DATE9. TRTEDT DATE9. TRTDUR 3. STARTDT DATE9. ADT DATE9.;
+11           label STUDYID="Study Identifier" SITEID="Study Site Identifier" USUBJID="Unique Subject Identifier" AGE="Age" AGEGR1="Pooled Age Group 1" AGEGR1N="Pooled Age Group 1 (N)" RACE="Race" RACEN="Race (N)" SEX="Sex" TRTSDT="Date of First Exposure to Treatment" TRTEDT="Date of Last Exposure to Treatment" TRTDUR="Duration of treatment (days)" TRTP="Planned Treatment" TRTA="Actual Treatment" TRTPN="Planned Treatment (N)" TRTAN="Actual Treatment (N)" PARAM="Parameter Description" PARAMCD="Parameter Code" AVAL="Analysis Value" STARTDT="Time to Event Origin Date for Subject" ADT="Analysis Date" CNSR="Censor" EVNTDESC="Event or Censoring Description" ITTFL="Intent-To-Treat Population Flag";
+12         datalines4;
+267        ;;;;
+268        run;
+NOTE: DATA ADAM.ADTTEEFF
+
+NOTE: Processing inline DATALINES (254 lines)
+
+NOTE: The data set ADAM.ADTTEEFF has 100 observations and 25 variables.
+NOTE: DATA elapsed:
+  wall  0.00 seconds
+  cpu   0.00 seconds
+269        proc format;
+270        value trt
+271          0 = "Placebo"
+272          54 = "Low Dose"
+273          81 = "High Dose";
+274        run;
+NOTE: PROC FORMAT library=WORK
+
+NOTE: FORMAT trt defined (3 ranges).
+275        /****************************************************************************************
+276        Program:          Program 1-1.sas
+277        SAS Version:      SAS 9.4M3
+278        Developer:        Kriss Harris and Endri Elnadav
+279        Date:             2022-11-11
+280        Purpose:          Used to create the Survival plot using ODS Output for SAS® Graphics HoW.
+281        Operating Sys:    Windows 7
+282        Macros:           NONE
+283        Input:            adam.adtteeff
+284        Output:           Output 1-1.png
+285        Comments:         Use CustomSapphire style that was provided by SAS press
+286                          Note CustomSapphire is not provided with SAS but rather created
+287                          specifically for SAS Press books
+288        -----------------------------------------------------------------------------------------
+289        ****************************************************************************************/
+290
+291        /*******************************************/
+292        /*** BEGIN SECTION TO BE UPDATED BY USER ***/
+293        /*******************************************/
+294        *Including Custom Sapphire Style;
+295
+296        %let outputpath = .;
+297
+298
+299        /*****************************************/
+300        /*** END SECTION TO BE UPDATED BY USER ***/
+301        /*****************************************/
+302
+303        ods listing image_dpi=300 style = customsapphire gpath = "&outputpath";
+304        ods graphics / reset = all imagename = "Output 1-1" height = 3.33in width = 5in;
+NOTE: ODS Graphics settings reset to defaults.
+NOTE: ODS Graphics image-name index reset.
+NOTE: ODS Graphics is ON (width=5in, height=3.33in, format=SVG).
+305
+306        ods trace on;
+307        proc lifetest data = adam.adtteeff
+308           plots=survival(atrisk=0 to 210 by 30);
+309           time aval * cnsr(1);
+310           strata trtpn;
+311        run;
+NOTE: PROC LIFETEST data=ADAM.ADTTEEFF
+
+Output Added:
+-------------
+Name:       HomogeneityTests
+Label:      Test of Equality over Strata (Homogeneity Tests)
+Path:       Lifetest.HomogeneityTests
+-------------
+NOTE: ODS plot written: /tmp/work/r_494b9290c89c4d6fa3db12952928992c/output 1-1.svg
+NOTE: PROC LIFETEST completed.
+312        ods trace off;
